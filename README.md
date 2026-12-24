@@ -2,6 +2,8 @@
 
 Front-end technical assessment for Boston English Center. Seven slides that teach learners to make a complaint in a restaurant, and to answer one politely.
 
+**Live demo: https://restaurant-complaints-lesson.vercel.app**
+
 ![Cover slide](docs/cover.jpg)
 
 ## Run it
