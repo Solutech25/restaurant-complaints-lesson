@@ -1,0 +1,37 @@
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html, body, #root { height: 100%; }
+body {
+  background: var(--cloth);
+  color: var(--ink);
+  font: 500 var(--step-0) / 1.5 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+button:disabled { cursor: default; }
+a { color: inherit; }
+ul, ol { padding: 0; list-style: none; }
+svg { display: block; }
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; font-weight: 400; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--butter); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
+::selection { background: var(--butter); color: var(--on-butter); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Gingham tablecloth: two crossing translucent stripes. */
+.gingham {
+  --check: 44px;
+  background-image:
+    repeating-linear-gradient(0deg, var(--cloth-check) 0 var(--check), transparent var(--check) calc(var(--check) * 2)),
+    repeating-linear-gradient(90deg, var(--cloth-check) 0 var(--check), transparent var(--check) calc(var(--check) * 2));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

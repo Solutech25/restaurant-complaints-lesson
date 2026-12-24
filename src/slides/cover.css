@@ -1,0 +1,29 @@
+.cover { flex: 1; position: relative; min-height: 540px; overflow: hidden; display: flex; align-items: center; color: #fff; background-color: #4a3aff; --cloth-check: rgb(31 16 160 / 0.3); }
+.cover-scene { position: absolute; inset: 0; touch-action: pan-y; }
+.cover-scene canvas { touch-action: pan-y !important; }
+.cover-scene::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(33 18 158 / 0.72), rgb(33 18 158 / 0.28) 44%, transparent 60%); }
+.cover-fallback { position: absolute; width: 46%; right: 4%; top: 22%; }
+.cover-text { position: relative; padding: 28px clamp(18px, 4.4cqi, 60px) 40px; max-width: 58cqi; pointer-events: none; }
+.cover-text button { pointer-events: auto; }
+.cover-unit { font-weight: 650; font-size: var(--step-1); }
+.cover h2 { font: 400 clamp(3rem, 8.7cqi, 7.4rem) / 0.98 var(--font-display); letter-spacing: -0.02em; margin: 14px 0 20px -0.03em; }
+.cover-word { display: block; overflow-x: visible; overflow-y: clip; padding-bottom: 0.1em; margin-bottom: -0.06em; white-space: nowrap; }
+.cover-word > span { display: inline-block; transform-origin: 0 100%; }
+.cover-lead { font-size: clamp(1.0625rem, 1.9cqi, 1.3125rem); max-width: 27em; line-height: 1.45; }
+.cover-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.cover-toggle.button { background: rgb(28 14 140 / 0.6); color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.42); }
+.cover-toggle.button:hover { background: rgb(28 14 140 / 0.9); }
+.cover-bubble {
+  position: absolute; right: 27cqi; bottom: 11%; transform-origin: 85% 0; max-width: 15em; padding: 14px 20px; border-radius: 22px 6px 22px 22px;
+  background: #fff; color: #1c1440; font-weight: 750; font-size: clamp(1rem, 1.7cqi, 1.25rem); box-shadow: 0 18px 40px -10px rgb(20 8 110 / 0.6); pointer-events: none;
+}
+@container (max-width: 900px) {
+  .cover { align-items: flex-start; min-height: max(620px, min(100cqi, 800px)); }
+  .cover-text { max-width: none; padding-top: 26px; }
+  .cover h2 { font-size: clamp(3rem, 15.2cqi, 6rem); margin: 8px 0 12px -0.03em; }
+  .cover-actions { margin-top: 18px; }
+  .cover-actions .button { flex: 1; max-width: 260px; min-height: 52px; padding-inline: 14px; font-size: 0.9375rem; white-space: nowrap; }
+  .cover-scene::after { background: linear-gradient(180deg, rgb(33 18 158 / 0.72), rgb(33 18 158 / 0.4) 48%, transparent 62%); }
+  .cover-bubble { right: auto; left: 18px; bottom: 20px; border-radius: 22px 22px 22px 6px; transform-origin: 30% 0; }
+  .cover-fallback { width: 80%; right: 10%; top: auto; bottom: 4%; }
+}

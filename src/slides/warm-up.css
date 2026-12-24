@@ -1,0 +1,39 @@
+.match { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 10px 48px; }
+.match-head { font: 750 1rem var(--font-body); grid-row: 1; color: var(--ink-soft); }
+.match-card {
+  position: relative; display: flex; align-items: center; gap: 6px; padding-right: 10px; min-height: 80px;
+  background: var(--paper); box-shadow: var(--shadow-1); transition: background 0.25s, box-shadow 0.25s;
+}
+.is-complaint { grid-column: 1; border-radius: 20px 20px 20px 5px; }
+.is-response { grid-column: 2; border-radius: 20px 20px 5px 20px; touch-action: pan-y; }
+.match-main { flex: 1; align-self: stretch; display: flex; align-items: center; gap: 13px; text-align: left; padding: 11px 4px 11px 14px; line-height: 1.4; font-weight: 600; border-radius: inherit; }
+.match-art { flex: none; width: 60px; height: 60px; padding: 7px; border-radius: 14px; background: #dedaff; }
+.match-grip { color: var(--ink-soft); flex: none; margin-left: -4px; }
+.is-response:not([data-outcome]) .match-main { cursor: grab; }
+.is-response:not([data-outcome]) .match-main:active { cursor: grabbing; }
+.is-response:not([data-outcome]):hover { box-shadow: var(--shadow-2); }
+.is-complaint[data-active='true'] { box-shadow: 0 0 0 3px var(--brand), var(--shadow-2); }
+.is-complaint[data-active='true']:not([data-outcome])::after { content: ''; position: absolute; right: -19px; top: 50%; translate: 0 -50%; border: 10px solid transparent; border-left-color: var(--brand); }
+.is-complaint[data-target='true'] { background: var(--butter-tint); box-shadow: 0 0 0 3px var(--butter); }
+.is-response[data-wrong='true'] { background: var(--tomato-tint); box-shadow: 0 0 0 2.5px var(--tomato); }
+.match-card[data-outcome='solved'] { background: var(--basil-tint); box-shadow: none; }
+.match-card[data-outcome='revealed'] { background: var(--tint); box-shadow: none; }
+.match-card[data-outcome] .speak { background: var(--paper); }
+.match-card[data-outcome] .speak[data-playing='true'] { background: var(--brand); }
+.match-link { position: absolute; right: -44px; top: calc(50% - 20px); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; z-index: 2; background: var(--basil); color: var(--paper); }
+[data-outcome='revealed'] > .match-link { background: var(--ink-soft); }
+.match mark { background: var(--butter); color: var(--on-butter); border-radius: 5px; padding: 1px 4px; }
+
+/* Narrow: one complaint at a time, with its possible replies below. */
+@container (max-width: 700px) {
+  .match { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .match > * { grid-column: 1 !important; grid-row: auto !important; }
+  .match-head { display: none; }
+  .is-response { margin-left: 22px; min-height: 66px; }
+  .is-complaint { margin-right: 22px; }
+  .is-complaint[data-active='true']::after { display: none; }
+  .match:not([data-finished='true']) .is-complaint:not([data-active='true']) { display: none; }
+  .match:not([data-finished='true']) .is-response[data-outcome]:not([data-current='true']) { display: none; }
+  .match-link { right: -16px; top: auto; bottom: -22px; width: 34px; height: 34px; }
+  .match[data-finished='true'] > .match-card { order: var(--pair); }
+}

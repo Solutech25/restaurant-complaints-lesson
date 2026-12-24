@@ -1,0 +1,37 @@
+.practice-steps { display: flex; justify-content: center; gap: 8px; }
+.practice-steps button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 500 1rem var(--font-receipt); background: var(--paper); box-shadow: var(--shadow-1); transition: transform 0.25s var(--ease), background 0.2s; }
+.practice-steps button:hover { transform: translateY(-3px); }
+.practice-steps button[data-outcome='solved'] { background: var(--basil-tint); color: var(--basil); }
+.practice-steps button[data-outcome='revealed'] { background: var(--tint); }
+.practice-steps button[aria-current='true'] { box-shadow: 0 0 0 3px var(--brand); }
+
+.builder { display: grid; justify-items: center; padding-top: 14px; }
+.builder-art { width: min(216px, 56cqi); aspect-ratio: 4 / 3; margin-bottom: clamp(12px, 1.6cqi, 20px); }
+.line-box { position: relative; width: 100%; padding-top: 12px; }
+/* The kitchen's order rail holds the tickets. */
+.line-rail { position: absolute; inset: 0 0 auto; height: 24px; border-radius: 12px; background: linear-gradient(#dcd9ec, #a7a1c6); box-shadow: 0 4px 8px rgb(28 20 64 / 0.24); z-index: 1; }
+
+/* The sentence always stays on one line: the letters shrink with the space. */
+.line {
+  --size: clamp(0.75rem, calc((100cqi - var(--words) * 17px) / (var(--chars) * 0.6)), 1.875rem);
+  display: flex; justify-content: center; gap: clamp(3px, 0.9cqi, 12px); font-size: var(--size);
+}
+.word { position: relative; flex: none; background: var(--paper); filter: drop-shadow(0 6px 8px rgb(28 20 64 / 0.16)); border-radius: 0 0 0.45em 0.45em; touch-action: pan-y; transition: background 0.25s; }
+.word button { display: block; padding: calc(24px + 0.75em) clamp(5px, 0.62em, 20px) 0.85em; font-weight: 750; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; cursor: grab; color: inherit; border-radius: inherit; }
+.word button:active { cursor: grabbing; }
+.word button:disabled { cursor: default; }
+.word:hover { background: var(--butter-tint); }
+.word[data-picked='true'] { background: var(--butter); color: var(--on-butter); }
+.word[data-state='right'] { background: var(--basil-tint); color: var(--basil); }
+.word[data-state='wrong'] { background: var(--tomato-tint); color: var(--tomato); }
+.line[data-solved='true'] { gap: 0; }
+.line[data-solved='true'] .word { border-radius: 0; }
+.line[data-solved='true'] .word:first-child { border-radius: 0 0 0 0.6em; }
+.line[data-solved='true'] .word:last-child { border-radius: 0 0 0.6em 0; }
+
+.builder-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; min-height: 60px; margin-top: clamp(16px, 2cqi, 24px); text-align: center; }
+.builder-foot .speak { background: var(--paper); box-shadow: var(--shadow-1); }
+.builder-foot .speak[data-playing='true'] { background: var(--brand); }
+.practice-bill { display: grid; place-items: center; filter: drop-shadow(0 16px 26px rgb(39 24 168 / 0.28)); }
+.practice-bill .receipt { max-height: none; }
+@container (max-width: 520px) { .practice-steps { gap: 5px; } .practice-steps button { width: 42px; } .builder-foot .is-large { width: 100%; } }

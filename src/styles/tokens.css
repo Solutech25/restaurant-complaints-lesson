@@ -1,0 +1,59 @@
+:root {
+  --ink: #1c1440;
+  --ink-soft: #574f7d;
+  --paper: #ffffff;
+  --cloth: #eceaff;
+  --cloth-check: rgb(74 58 255 / 0.045);
+  --tint: #dedaff;
+  --line: rgb(28 20 64 / 0.13);
+  --brand: #4a3aff;
+  --brand-text: #3a2be0;
+  --brand-deep: #2718a8;
+  --tomato: #d92f1b;
+  --tomato-tint: #ffe3dd;
+  --basil: #077a4d;
+  --basil-tint: #d6f5e6;
+  --butter: #ffc53d;
+  --butter-tint: #fff1c9;
+  --on-butter: #33210a;
+
+  --font-display: 'Caprasimo', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --font-receipt: 'DM Mono', ui-monospace, monospace;
+
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: 1.5rem;
+  --step-3: clamp(1.75rem, 1.2rem + 2.2cqi, 2.75rem);
+  --step-4: clamp(2.6rem, 1.2rem + 6.4cqi, 5.5rem);
+
+  --radius-s: 10px;
+  --radius-m: 16px;
+  --radius-l: 26px;
+  --shadow-1: 0 1px 2px rgb(28 20 64 / 0.08), 0 4px 12px rgb(28 20 64 / 0.06);
+  --shadow-2: 0 2px 4px rgb(28 20 64 / 0.08), 0 16px 36px -8px rgb(39 24 168 / 0.22);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --ink: #f4f1ff;
+  --ink-soft: #b9b1de;
+  --paper: #241b54;
+  --cloth: #150e36;
+  --cloth-check: rgb(140 128 255 / 0.05);
+  --tint: #362b78;
+  --line: rgb(214 208 255 / 0.16);
+  --brand: #6455ff;
+  --brand-text: #aba2ff;
+  --brand-deep: #1e1380;
+  --tomato: #ff8a78;
+  --tomato-tint: #55203a;
+  --basil: #5fdca6;
+  --basil-tint: #17473f;
+  --butter-tint: #4b3a45;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 12px rgb(0 0 0 / 0.2);
+  --shadow-2: 0 2px 4px rgb(0 0 0 / 0.3), 0 18px 40px -8px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
